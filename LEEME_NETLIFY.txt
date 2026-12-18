@@ -1,0 +1,31 @@
+BUZZER BEATER ARG — PUBLICAR EN NETLIFY
+
+IMPORTANTE:
+Para que las noticias se actualicen solas y se publiquen en Netlify, conectá el sitio a un repositorio de GitHub.
+No alcanza con arrastrar la carpeta a Netlify Drop: eso publica una copia estática, pero no activa el proceso automático.
+
+PASOS:
+1. Creá una cuenta en GitHub si todavía no tenés.
+2. Creá un repositorio nuevo, por ejemplo: buzzer-beater-arg.
+3. Descomprimí este ZIP y subí TODO su contenido al repositorio, incluida la carpeta oculta .github.
+   La carpeta .github/workflows/update-news.yml es necesaria para la actualización automática.
+4. Entrá a Netlify e iniciá sesión.
+5. Elegí Add new site → Import an existing project → GitHub.
+6. Autorizá GitHub y seleccioná el repositorio buzzer-beater-arg.
+7. En la configuración de publicación:
+   - Build command: dejalo vacío.
+   - Publish directory: .
+8. Hacé clic en Deploy site.
+9. En GitHub, abrí la pestaña Actions y ejecutá una vez el workflow
+   “Actualizar noticias de básquet” con Run workflow.
+10. Cuando el workflow termine, GitHub actualizará news.json y Netlify volverá a publicar el sitio por el cambio en el repositorio.
+
+ACTUALIZACIÓN:
+- GitHub Actions consulta las fuentes cada 30 minutos.
+- El sitio consulta el archivo de noticias cada 15 minutos mientras está abierto.
+- El horario programado puede demorarse unos minutos según la disponibilidad de GitHub Actions.
+
+NOTAS:
+- Si subís el proyecto a una rama distinta de la principal, configurá Netlify para publicar esa misma rama.
+- No borres .github ni scripts.
+- Los resultados deportivos y la newsletter no están conectados todavía; esta versión automatiza el contenido de noticias.

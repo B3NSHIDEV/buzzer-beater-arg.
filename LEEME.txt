@@ -1,0 +1,21 @@
+# Buzzer Beater ARG — versión con noticias automáticas
+
+## Qué se automatizó
+- Titulares de NBA y WNBA desde feeds RSS de ESPN.
+- Noticias de G League desde Google News RSS.
+- GitHub Actions consulta las fuentes cada 30 minutos y actualiza `news.json`.
+- El sitio vuelve a consultar `news.json` cada 15 minutos mientras está abierto.
+- Las tarjetas enlazan a la publicación original; no copian el artículo completo.
+
+## Cómo ponerlo en funcionamiento
+1. Subí el contenido de esta carpeta a un repositorio de GitHub.
+2. En GitHub, entrá a **Settings → Actions → General** y permití que Actions tenga permiso de lectura y escritura si el repositorio lo requiere.
+3. Publicá el sitio con GitHub Pages (Settings → Pages → Deploy from a branch, rama `main`, carpeta `/ (root)`) o con tu hosting habitual.
+4. En la pestaña **Actions**, ejecutá una vez **Actualizar noticias de básquet** con **Run workflow**.
+5. Esperá a que termine la ejecución y abrí el sitio. La primera actualización programada se ejecuta cada 30 minutos.
+
+## Importante
+- La automatización de noticias queda preparada, pero no se puede activar en tu hosting sin acceso al repositorio/servidor donde está publicado el blog.
+- Los feeds públicos pueden cambiar o limitar el acceso. Si una fuente deja de responder, las otras siguen funcionando.
+- El bloque de resultados continúa pendiente de conectar a una API de marcadores; no muestra resultados inventados.
+- La sección newsletter sigue siendo visual y todavía no guarda suscriptores.
